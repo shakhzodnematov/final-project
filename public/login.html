@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap narrow page" hidden>
+      <h1>Log in</h1>
+      <p class="lead">Use the ID and password you received from the university.</p>
+      <form class="panel stack" id="login-form">
+        <label>ID
+          <input name="user_id" required maxlength="20" autocomplete="username" autocapitalize="none">
+        </label>
+        <label>Password
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button class="button">Log in</button>
+      </form>
+      <p><a href="password.html">Forgot password?</a></p>
+      <p>No ID yet? <a id="support-link">Contact support</a></p>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+</body>
+</html>

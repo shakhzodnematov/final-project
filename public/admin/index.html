@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/forms.js" defer></script>
+  <script src="../js/admin-dashboard.js" defer></script>
+</head>
+<body data-role="admin" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap page" hidden>
+      <h1>Administration</h1>
+      <p class="lead">Add the courses, then create lecturers and choose what they teach.</p>
+      <ul class="tasks" id="areas">
+        <li>
+          <a href="people.html?role=student">
+            <span class="task-title">Students</span>
+            <span class="muted">Create accounts. Students join courses themselves</span>
+          </a>
+          <span class="muted"><span data-text="students"></span> in total</span>
+        </li>
+        <li>
+          <a href="people.html?role=lecturer">
+            <span class="task-title">Lecturers</span>
+            <span class="muted">Create accounts and choose the courses they teach</span>
+          </a>
+          <span class="muted"><span data-text="lecturers"></span> in total</span>
+        </li>
+        <li>
+          <a href="courses.html">
+            <span class="task-title">Courses</span>
+            <span class="muted">Add courses that students can join</span>
+          </a>
+          <span class="muted"><span data-text="courses"></span> in total</span>
+        </li>
+      </ul>
+
+      <section class="course" id="requests">
+        <h2>Password requests</h2>
+        <p>Approve only after you confirm with the person that they sent the request.</p>
+        <ul class="tasks" id="request-list"></ul>
+      </section>
+
+      <details class="task after-list">
+        <summary>Change admin password</summary>
+        <form class="stack narrow" id="password-form">
+          <input type="hidden" name="action" value="change_password">
+          <label>Current password
+            <input type="password" name="current_password" required autocomplete="current-password">
+          </label>
+          <label>New password
+            <input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password">
+          </label>
+          <label>Repeat new password
+            <input type="password" name="password_repeat" required data-match="password" autocomplete="new-password">
+          </label>
+          <button class="button">Change password</button>
+        </form>
+      </details>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="request-row">
+    <li>
+      <span><strong data-text="name"></strong> <span class="muted" data-text="id"></span></span>
+      <span class="muted date"></span>
+      <span class="row-actions">
+        <button class="link-action approve" type="button">Approve</button>
+        <button class="link-danger reject" type="button">Reject</button>
+      </span>
+    </li>
+  </template>
+</body>
+</html>

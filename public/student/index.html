@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/student-dashboard.js" defer></script>
+</head>
+<body data-role="student" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap page" hidden>
+      <h1>Hello, <span id="first-name"></span></h1>
+      <dl class="stats" id="totals">
+        <div><dt>Courses</dt><dd data-text="courses"></dd></div>
+        <div><dt>Submitted projects</dt><dd data-text="submitted"></dd></div>
+        <div><dt>Graded projects</dt><dd data-text="graded"></dd></div>
+        <div><dt>Average score</dt><dd data-text="average"></dd></div>
+      </dl>
+
+      <section class="panel" id="no-courses">
+        <h2>Join your first course</h2>
+        <p>Your project tasks appear here after you join a course.</p>
+        <a class="button" href="courses.html">Choose courses</a>
+      </section>
+
+      <div id="courses"></div>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="course-block">
+    <section class="course">
+      <h2 data-text="title"></h2>
+      <p class="muted">Lecturer: <span class="lecturer"></span></p>
+      <p class="no-tasks">Your lecturer has not posted a project yet.</p>
+      <ul class="tasks"></ul>
+    </section>
+  </template>
+
+  <template id="task-row">
+    <li>
+      <a>
+        <span class="task-title"><span data-text="title"></span> <span class="badge new" data-show="is_new">New</span></span>
+        <span class="muted topic"></span>
+      </a>
+      <span class="muted due"></span>
+      <span class="status"></span>
+    </li>
+  </template>
+</body>
+</html>

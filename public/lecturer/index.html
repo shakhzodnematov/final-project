@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/lecturer-dashboard.js" defer></script>
+</head>
+<body data-role="lecturer" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap page" hidden>
+      <h1>Hello, <span id="first-name"></span></h1>
+
+      <section class="course">
+        <h2>Waiting for a grade</h2>
+        <p id="no-waiting">Every submitted project is graded. New submissions will appear here.</p>
+        <ul class="tasks" id="waiting"></ul>
+      </section>
+
+      <section class="course">
+        <h2>Your courses</h2>
+        <p id="no-courses">You do not teach a course yet. The university office adds courses to your account.</p>
+        <ul class="tasks" id="courses"></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="waiting-row">
+    <li>
+      <a>
+        <span class="task-title" data-text="title"></span>
+        <span class="muted"><span data-text="student"></span>, <span data-text="course"></span></span>
+      </a>
+      <span class="muted date"></span>
+    </li>
+  </template>
+
+  <template id="course-row">
+    <li>
+      <a>
+        <span class="task-title" data-text="title"></span>
+        <span class="muted">Post a project or check progress</span>
+      </a>
+      <span class="muted"><span data-text="students"></span> students, <span data-text="tasks"></span> projects posted</span>
+    </li>
+  </template>
+</body>
+</html>

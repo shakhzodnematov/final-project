@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/notifications.js" defer></script>
+</head>
+<body data-role="student lecturer" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap page" hidden>
+      <h1>Notifications</h1>
+      <p id="empty">Nothing yet. New project tasks, submissions and grades will appear here.</p>
+      <button class="button quiet" id="read-all" type="button">Mark all as read</button>
+      <ul class="notifications" id="notifications"></ul>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="notification-row">
+    <li>
+      <a>
+        <span><span data-text="text"></span> <span class="badge new" data-show="unread">New</span></span>
+        <span class="muted time"></span>
+      </a>
+    </li>
+  </template>
+</body>
+</html>

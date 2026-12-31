@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/admin-people.js" defer></script>
+</head>
+<body data-role="admin" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap page" hidden>
+      <p><a href="index.html">Back to dashboard</a></p>
+      <h1></h1>
+      <div class="actions">
+        <a class="button" id="add"></a>
+        <label class="filter"><span class="visually-hidden">Search</span>
+          <input type="search" id="q" maxlength="100" placeholder="Search by name, ID or email" autocomplete="off">
+        </label>
+      </div>
+      <p class="after-form" id="empty"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Accounts">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th id="program-heading">Program</th><th>Courses</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="person-row">
+    <tr>
+      <td data-text="id"></td>
+      <td><span data-text="name"></span><br><small data-text="email"></small></td>
+      <td class="program" data-text="program"></td>
+      <td class="courses"></td>
+      <td class="row-actions"><a class="edit">Edit</a> <button class="link-danger" type="button">Delete</button></td>
+    </tr>
+  </template>
+</body>
+</html>

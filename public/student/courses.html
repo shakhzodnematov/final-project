@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/student-courses.js" defer></script>
+</head>
+<body data-role="student" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap page" hidden>
+      <h1>Courses</h1>
+      <p class="lead">Join the courses you take. Their project tasks appear in your dashboard.</p>
+      <p id="empty">No courses have been added yet.</p>
+      <ul class="tasks" id="courses"></ul>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="course-row">
+    <li>
+      <span>
+        <span class="task-title" data-text="title"></span><br>
+        <span class="muted">Lecturer: <span class="lecturer"></span></span>
+      </span>
+      <span><span class="badge graded" data-show="joined">Joined</span></span>
+      <span>
+        <span class="muted has-project">Has your project</span>
+        <button class="button" type="button"></button>
+      </span>
+    </li>
+  </template>
+</body>
+</html>

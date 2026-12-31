@@ -1,0 +1,20 @@
+{
+  "name": "project-repository",
+  "version": "1.0.0",
+  "description": "Foundation Final Semester Project Repository",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node database/setup.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,16 @@
+# Installed again with: npm install
+node_modules/
+
+# Passwords and private settings
+.env
+
+# Files that people upload on the website
+uploads/*
+!uploads/demo-submission.txt
+
+# Only for this computer: ZIP files to hand in and sources of the PDF documents
+submission/
+docs/*.html
+docs/screenshots/
+.claude/
+.DS_Store

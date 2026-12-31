@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main hidden>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1>Find out if your project idea is already taken</h1>
+            <p class="lead">Project Repository keeps every project students have done or started. Search before you begin, pick a topic nobody has, and reserve it for yourself.</p>
+            <p class="actions">
+              <a class="button large" href="#projects">Search projects</a>
+              <a id="login-link" href="login.html">Log in to reserve a topic</a>
+            </p>
+          </div>
+          <div class="folders" aria-hidden="true">
+            <div class="folder"><span></span></div>
+            <div class="folder"><span></span></div>
+            <div class="folder"><span></span></div>
+            <div class="folder"><span></span></div>
+            <div class="folder yours"><span>Your project</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Your lecturer posts a project</h3>
+            <p>Everyone who takes the course gets a notification with the task and its due date.</p>
+          </li>
+          <li>
+            <h3>You search and reserve a topic</h3>
+            <p>If nobody has done your idea, reserve it. From then on, no other student can register it.</p>
+          </li>
+          <li>
+            <h3>You submit, your lecturer grades</h3>
+            <p>Upload your file and link. The score and feedback appear in your dashboard.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="projects-section" id="projects">
+        <div class="wrap section">
+          <h2>Projects</h2>
+          <p>Type your idea. If it appears in the list, choose another one.</p>
+          <form class="search" id="search" role="search">
+            <label class="visually-hidden" for="q">Search projects</label>
+            <input type="search" id="q" maxlength="150" placeholder="For example, weather app" autocomplete="off">
+            <button class="button">Search</button>
+          </form>
+          <p class="result" id="result" role="status"></p>
+          <ul class="project-list" id="project-list"></ul>
+          <button class="button quiet" id="show-all" type="button" hidden>Show all projects</button>
+        </div>
+      </section>
+
+      <section class="wrap section" id="qa">
+        <h2>Questions and answers</h2>
+        <div class="qa">
+          <details open>
+            <summary>My idea is in the list. Can I still do it?</summary>
+            <p>No. Another student has done it or is working on it now. Search for a different idea, or change yours enough that it solves a different problem.</p>
+          </details>
+          <details>
+            <summary>My search found nothing. What next?</summary>
+            <p>The topic is free. Log in, open the task from your lecturer and reserve the topic before you start.</p>
+          </details>
+          <details>
+            <summary>Can I change my topic after I reserve it?</summary>
+            <p>Yes, until you submit. Open the task in your dashboard to edit the topic or release it.</p>
+          </details>
+          <details>
+            <summary>Who can see my files and score?</summary>
+            <p>Only you and the lecturer of that course. The public list shows the project title and description.</p>
+          </details>
+          <details>
+            <summary>How do I get an account?</summary>
+            <p>The university gives every student and lecturer an ID and password. If you do not have yours, contact support below.</p>
+          </details>
+          <details>
+            <summary>How do I change or recover my password?</summary>
+            <p>Open <a href="password.html">Forgot password</a>. Enter your ID and type the new password twice.</p>
+          </details>
+          <details>
+            <summary>How do I join a course?</summary>
+            <p>Log in, open Courses and choose Join. The project tasks of that course then appear in your dashboard.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="project-row">
+    <li>
+      <h3 data-text="title"></h3>
+      <p data-text="description"></p>
+    </li>
+  </template>
+</body>
+</html>

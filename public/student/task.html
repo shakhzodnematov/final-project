@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project task | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/forms.js" defer></script>
+  <script src="../js/student-task.js" defer></script>
+</head>
+<body data-role="student" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap page" hidden>
+      <p><a href="index.html">Back to dashboard</a></p>
+      <div id="task">
+        <h1 data-text="title"></h1>
+        <p class="lead">
+          <span data-text="course"></span>. Lecturer: <span id="lecturer"></span>. Due <span id="due"></span>.
+          <span id="status"></span>
+        </p>
+        <p class="prose" data-text="instructions"></p>
+        <p data-show="file_name"><a class="button quiet" id="task-file">Download <span data-text="file_name"></span></a></p>
+      </div>
+
+      <!-- Shown after the lecturer has graded the project -->
+      <section class="panel grade" id="grade">
+        <p class="score"><span data-text="score"></span><small>out of 100</small></p>
+        <div>
+          <h2>Lecturer feedback</h2>
+          <p class="prose" data-text="feedback"></p>
+          <p class="muted">Graded on <span id="graded-on"></span></p>
+        </div>
+      </section>
+
+      <!-- Shown after the work is submitted -->
+      <section class="panel" id="submitted">
+        <h2 data-text="title"></h2>
+        <p class="prose" data-text="description"></p>
+        <p class="actions">
+          <a data-href="project_link" target="_blank" rel="noopener noreferrer">Open project link</a>
+          <a id="project-file">Download <span data-text="file_name"></span></a>
+        </p>
+        <p class="muted">Submitted on <span id="submitted-on"></span></p>
+      </section>
+
+      <!-- Shown until the work is submitted -->
+      <section class="panel" id="topic">
+        <h2 id="topic-heading"></h2>
+        <p id="topic-help"></p>
+        <form class="stack" id="topic-form">
+          <input type="hidden" name="action" value="save_topic">
+          <label>Project title
+            <input name="title" required minlength="3" maxlength="150" autocomplete="off">
+          </label>
+          <div class="similar" id="similar" role="status" hidden><p></p><ul></ul></div>
+          <label>Description
+            <textarea name="description" rows="4" required minlength="20" maxlength="2000"></textarea>
+            <small>What it does and who it is for. Other students see this text.</small>
+          </label>
+          <button class="button" id="topic-button"></button>
+        </form>
+        <button class="button danger after-form" id="release" type="button">Release topic</button>
+      </section>
+
+      <!-- Shown after a topic is reserved, until the project is graded -->
+      <section class="panel" id="submit">
+        <h2 id="submit-heading"></h2>
+        <form class="stack" id="work-form">
+          <input type="hidden" name="action" value="submit_work">
+          <label>Project link
+            <input type="url" name="project_link" required maxlength="500" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+"
+              placeholder="https://github.com/you/project" data-message="Enter a full link that starts with https:// or http://.">
+          </label>
+          <label>Project file
+            <input type="file" name="file" accept=".zip,.rar,.7z,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg">
+            <small><span id="keep-file"></span>One file up to <span id="max-size"></span> MB. Put several files in a ZIP.</small>
+          </label>
+          <button class="button" id="submit-button"></button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="similar-row">
+    <li><strong data-text="title"></strong> <span data-text="description"></span></li>
+  </template>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/forms.js" defer></script>
+  <script src="../js/lecturer-project.js" defer></script>
+</head>
+<body data-role="lecturer" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap page" hidden>
+      <p><a id="back"></a></p>
+      <h1 data-text="title"></h1>
+      <p class="lead">
+        <span data-text="student"></span> for <span data-text="task"></span>. Due <span id="due"></span>.
+        <span id="status"></span>
+      </p>
+
+      <section class="panel">
+        <h2>Project</h2>
+        <p class="prose" data-text="description"></p>
+        <div data-show="submission_date">
+          <p class="actions">
+            <a data-href="project_link" target="_blank" rel="noopener noreferrer">Open project link</a>
+            <a id="project-file">Download <span data-text="file_name"></span></a>
+          </p>
+          <p class="muted">Submitted on <span id="submitted-on"></span></p>
+        </div>
+        <p class="muted"><span data-text="student_id"></span>, <span data-text="program"></span>, <a id="email" data-text="email"></a></p>
+      </section>
+
+      <section class="panel">
+        <h2>Grade</h2>
+        <p id="not-submitted">The student has reserved this topic but has not submitted the work yet. You can grade it after that.</p>
+        <form class="stack" id="grade-form">
+          <label class="short">Score out of 100
+            <input type="number" name="score" required min="0" max="100" step="1">
+          </label>
+          <label>Feedback
+            <textarea name="feedback" rows="5" required maxlength="3000"></textarea>
+          </label>
+          <button class="button">Save grade</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+</body>
+</html>

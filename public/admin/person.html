@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account | Project Repository</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/forms.js" defer></script>
+  <script src="../js/admin-person.js" defer></script>
+</head>
+<body data-role="admin" class="with-sidebar">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="header"></header>
+
+  <div id="content" tabindex="-1">
+    <noscript><p class="wrap notice error">Turn on JavaScript to use this website.</p></noscript>
+    <div class="wrap messages"><p id="message" role="status" hidden></p></div>
+
+    <main class="wrap narrow page" hidden>
+      <p><a id="back"></a></p>
+      <h1></h1>
+      <form class="panel stack" id="person-form">
+        <input type="hidden" name="action" value="save">
+        <input type="hidden" name="role">
+        <input type="hidden" name="id">
+
+        <!-- Shown only for a new account -->
+        <div class="stack" id="new-account">
+          <div class="pair">
+            <label><span class="role-name capital"></span> ID
+              <input id="next-id" readonly>
+            </label>
+            <label>Starting password
+              <input id="default-password" readonly>
+            </label>
+          </div>
+          <p class="muted">The system sets both. The <span class="role-name"></span> can choose another password after logging in.</p>
+        </div>
+
+        <div class="pair">
+          <label>First name
+            <input name="first_name" required maxlength="60" autocomplete="off">
+          </label>
+          <label>Last name
+            <input name="last_name" required maxlength="60" autocomplete="off">
+          </label>
+        </div>
+        <label>Email
+          <input type="email" name="email" required maxlength="120" autocomplete="off">
+        </label>
+        <label id="program-field">Program
+          <select name="program" required>
+            <option value="">Choose a program</option>
+          </select>
+        </label>
+        <fieldset id="courses-field">
+          <legend>Courses this lecturer teaches</legend>
+          <p id="no-courses">No courses yet. You can <a href="courses.html">add a course</a> later and choose the lecturer there.</p>
+          <div id="course-list"></div>
+        </fieldset>
+        <button class="button" id="save"></button>
+      </form>
+      <button class="button quiet" id="reset" type="button"></button>
+    </main>
+  </div>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- JavaScript copies these blocks once for every row of data -->
+  <template id="course-choice">
+    <label class="check">
+      <input type="checkbox" name="courses[]">
+      <span><span data-text="title"></span> <small></small></span>
+    </label>
+  </template>
+</body>
+</html>
