@@ -20,9 +20,6 @@ Yusuf's group, Albukhary International University
 ## Links
 
 - Live website: add the link after deployment
-- FCC134 documentation: [docs/fcc134-database.pdf](docs/fcc134-database.pdf)
-- FCC135 documentation: [docs/fcc135-web.pdf](docs/fcc135-web.pdf)
-- Code guide in Uzbek: [docs/kod-qollanma.md](docs/kod-qollanma.md)
 
 ## Run the website
 
@@ -76,7 +73,6 @@ Right-click the database and choose ERD For Database to see the relationships.
 | `database/` | `schema.sql` (tables), `sample-data.sql`, `setup.js` |
 | `public/` | HTML, CSS and JavaScript of every page |
 | `uploads/` | Submitted files, closed to direct access |
-| `docs/` | Documentation and screenshots |
 
 ## Before putting it online
 

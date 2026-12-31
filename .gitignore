@@ -8,9 +8,6 @@ node_modules/
 uploads/*
 !uploads/demo-submission.txt
 
-# Only for this computer: ZIP files to hand in and sources of the PDF documents
-submission/
-docs/*.html
-docs/screenshots/
+# Only for this computer
 .claude/
 .DS_Store
